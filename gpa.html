@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>GPA Calculator</h1>
+
+<div id="subjects">
+  <div>
+    Credit: <input type="number" class="credit" min="1">
+    Grade:
+    <select class="grade">
+      <option value="10">O</option>
+      <option value="9">A+</option>
+      <option value="8">A</option>
+      <option value="7">B+</option>
+      <option value="6">B</option>
+      <option value="5">C</option>
+      <option value="0">U</option>
+    </select>
+  </div>
+</div>
+
+<button onclick="addSubject()">Add Subject</button>
+<button onclick="calculateGPA()">Calculate</button>
+
+<h2 id="result"></h2>
+
+<a href="index.html"><button>Back</button></a>
+
+<script>
+function addSubject() {
+  let div = document.createElement("div");
+  div.innerHTML = `
+    Credit: <input type="number" class="credit" min="1">
+    Grade:
+    <select class="grade">
+      <option value="10">O</option>
+      <option value="9">A+</option>
+      <option value="8">A</option>
+      <option value="7">B+</option>
+      <option value="6">B</option>
+      <option value="5">C</option>
+      <option value="0">U</option>
+    </select>
+  `;
+  document.getElementById("subjects").appendChild(div);
+}
+
+function calculateGPA() {
+  let credits = document.getElementsByClassName("credit");
+  let grades = document.getElementsByClassName("grade");
+
+  let totalCredits = 0;
+  let totalPoints = 0;
+
+  for (let i = 0; i < credits.length; i++) {
+    let c = parseFloat(credits[i].value);
+    let g = parseFloat(grades[i].value);
+
+    if (!isNaN(c)) {
+      totalCredits += c;
+      totalPoints += c * g;
+    }
+  }
+
+  let gpa = totalPoints / totalCredits;
+
+  document.getElementById("result").innerText =
+    "Your GPA is: " + gpa.toFixed(2);
+}
+
+</script>
+<footer>
+  <p>Created by <strong>NARENDRA KRISHNAN KS</strong> (AIML)</p>
+</footer>
+
+</body>
+</html>

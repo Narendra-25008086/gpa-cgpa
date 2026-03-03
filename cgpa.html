@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CGPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>CGPA Calculator</h1>
+
+<div id="semesters">
+  <div>
+    Semester GPA:
+    <input type="number" class="sgpa" step="0.01" min="0" max="10">
+    
+    Semester Credits:
+    <input type="number" class="scredit" min="1">
+  </div>
+</div>
+
+<button onclick="addSemester()">Add Semester</button>
+<button onclick="calculateCGPA()">Calculate</button>
+
+<h2 id="result"></h2>
+
+<a href="index.html"><button>Back</button></a>
+
+<script>
+function addSemester() {
+  let div = document.createElement("div");
+  div.innerHTML = `
+    Semester GPA:
+    <input type="number" class="sgpa" step="0.01" min="0" max="10">
+    
+    Semester Credits:
+    <input type="number" class="scredit" min="1">
+  `;
+  document.getElementById("semesters").appendChild(div);
+}
+
+function calculateCGPA() {
+  let gpas = document.getElementsByClassName("sgpa");
+  let credits = document.getElementsByClassName("scredit");
+
+  let totalCredits = 0;
+  let totalPoints = 0;
+
+  for (let i = 0; i < gpas.length; i++) {
+    let g = parseFloat(gpas[i].value);
+    let c = parseFloat(credits[i].value);
+
+    if (!isNaN(g) && !isNaN(c)) {
+      totalCredits += c;
+      totalPoints += g * c;
+    }
+  }
+
+  if (totalCredits === 0) {
+    document.getElementById("result").innerText = "Enter valid data!";
+    return;
+  }
+
+  let cgpa = totalPoints / totalCredits;
+
+  document.getElementById("result").innerText =
+    "Your CGPA is: " + cgpa.toFixed(2);
+}
+</script>
+<footer>
+  <p>Created by <strong>NARENDRA KRISHNAN KS</strong> (AIML)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+#subjects div,
+#semesters div {
+  margin: 15px auto;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  width: 320px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+input, select {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(45deg, #7ce405, #ff5e62);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+a button {
+  background: linear-gradient(45deg, #13dae8, #5b86e5);
+}
+
+h2 {
+  margin-top: 20px;
+  font-size: 24px;
+  color: #ffd700;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  #subjects div,
+  #semesters div {
+    width: 90%;
+  }
+}
+footer {
+  margin-top: 50px;
+  padding: 15px;
+  font-size: 14px;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(5px);
+  letter-spacing: 1px;
+}
+
+footer strong {
+  color: #12b9cf;
+}
